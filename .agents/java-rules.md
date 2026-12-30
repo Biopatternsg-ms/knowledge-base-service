@@ -1,10 +1,10 @@
 # Java Language and Clean Code Rules
 
-> **Service:** `pubmed-integration`  
+> **Service:** `knowledge-base-service`  
 > **Language:** Java 21  
 > **Framework:** Quarkus 3.31.4 | Lombok
 
-This document establishes the mandatory **Java coding standards, method design, lambda practices, and static mapper conventions** that developers and AI agents must follow when writing or refactoring Java code in `pubmed-integration`.
+This document establishes the mandatory **Java coding standards, method design, lambda practices, and static mapper conventions** that developers and AI agents must follow when writing or refactoring Java code in `knowledge-base-service`.
 
 *(For Hexagonal Architecture boundaries, layer responsibilities, and verification gates, see [`architecture-rules.md`](architecture-rules.md)).*
 

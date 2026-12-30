@@ -10,7 +10,7 @@ Once biological roles (e.g., receptor, ligand, enzyme, transcription factor) hav
   - `com.biopatternsg.domain.ports.out.repositories.KbObjectRepository`
     - `void updateRoles(String pipelineId, Map<String, List<String>> roles)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#updateKbObjectRoles` (`PATCH /pubmed/kb-objects/{pipelineId}/roles`, returns `200 OK`).
+- **Delivery Adapter:** `KnowledgeBaseController#updateKbObjectRoles` (`PATCH /knowledge-base/kb-objects/{pipelineId}/roles`, returns `200 OK`).
 
 ## 3. Execution Flow
 1. Log the request with `LogSanitizer.sanitize(pipelineId)` and the entry count of `rolesMap`.
@@ -20,7 +20,7 @@ Once biological roles (e.g., receptor, ligand, enzyme, transcription factor) hav
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as UpdateKbObjectRolesUseCase
     participant KOR as KbObjectRepository
 

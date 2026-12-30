@@ -1,11 +1,11 @@
 # Architectural Rules and Design Standards
 
-> **Service:** `pubmed-integration`  
+> **Service:** `knowledge-base-service`  
 > **Package Base:** `com.biopatternsg.*`  
 > **Framework:** Quarkus 3.31.4 (Java 21) | MongoDB Panache | SmallRye Reactive Messaging (RabbitMQ)  
 > **Architecture:** Hexagonal (Ports & Adapters) / Clean Architecture
 
-This document establishes the mandatory **architectural rules, layer boundaries, and component responsibilities** that developers and AI agents must follow when creating or modifying features in the `pubmed-integration` service.
+This document establishes the mandatory **architectural rules, layer boundaries, and component responsibilities** that developers and AI agents must follow when creating or modifying features in the `knowledge-base-service` service.
 
 *(For Java language, clean code, lambdas, and static mapper coding rules, see [`java-rules.md`](java-rules.md)).*
 
@@ -60,7 +60,7 @@ Implementations (`*UseCase.java`) must remain lean and act purely as orchestrato
 
 ### 3.1. Encapsulating Complex Business Logic and Strategies
 - Reusable multi-step biological lookups, pair-building strategies, alignment algorithms, and cross-service query coordination belong in **Application Services**.
-- Current example in `pubmed-integration`:
+- Current example in `knowledge-base-service`:
     - `BiologicalObjectsService` (`BiologicalObjectsServiceImpl`): Coordinates level-based and hierarchy-based (`father`, `brothers`, `sons`) queries against `search-biological-objects` via `BiologicalObjectsRepository`.
 
 ### 3.2. Strict Encapsulation and Interface-Implementation Separation
@@ -79,7 +79,7 @@ For any new or refactored Application Service:
 ## 4. Inbound Adapters (REST Controllers, Messaging Consumers & Lifecycle)
 
 ### 4.1. Zero Business Logic in REST Controllers (`infrastructure.adapters.in.restcontrollers.*`)
-- Controllers (`PubmedController`, `@Path("/pubmed")`) are strictly HTTP delivery adapters:
+- Controllers (`KnowledgeBaseController`, `@Path("/knowledge-base")`) are strictly HTTP delivery adapters:
     1. Receive and validate HTTP requests (`@Valid`) using DTOs in `com.biopatternsg.infrastructure.adapters.dtos.*`.
     2. Extract request-scoped user context (`sessionUtils.getUserId()`, populated by `ContextInterceptor` from the `x-user-id` header) prior to launching async background tasks.
     3. Invoke the Use Case through its Inbound Port interface (`domain.ports.in.*`) — either synchronously (`200 OK` / `404 Not Found` / `400 Bad Request`) for KB/alignment/publication queries and role updates, or via `@ActivateRequestContext` + managed `Executor` + `CompletableFuture.runAsync(...)` for asynchronous `202 Accepted` pipeline endpoints (`/build-pairs`, `/search-pubmed-ids-by-pairs`, `/search-pubtator-by-pmids`, `/generate-kb`, `/generate-aligned-objects`).
@@ -93,7 +93,7 @@ For any new or refactored Application Service:
     3. Handle transport, parsing (`PubtatorResponseParser`), and downstream errors safely with structured logging and guaranteed progress tracking (`finally`) so pipeline completion is never deadlocked.
 
 ### 4.3. Startup Lifecycle & Request Context
-- `AppLifecycleBean` (`infrastructure.boot_functions`) observes `StartupEvent` and triggers a delayed asynchronous pipeline resumption call to `config-and-control` for `PUBMED_INTEGRATION`.
+- `AppLifecycleBean` (`infrastructure.boot_functions`) observes `StartupEvent` and triggers a delayed asynchronous pipeline resumption call to `config-and-control` for `KNOWLEDGE_BASE_SERVICE`.
 - `ContextInterceptor` (`infrastructure.config.interceptors`) captures incoming JAX-RS headers into request-scoped `SessionUtils` (`infrastructure.session`). Always read `userId` on the request thread before handing work off to `Executor` threads.
 
 ### 4.4. Validation and Business Exceptions in Domain/Application Layers
@@ -128,7 +128,7 @@ For any new or refactored Application Service:
 
 ### 6.1. Mandatory Naming Conventions (Enforced by ArchUnit)
 - Classes in `application.usecase..` must end with `UseCase` (e.g., `BuildPubmedPairsUseCase`, `GenerateKbForPipelineUseCase`, `GetKbEventsByRestrictionUseCase`).
-- Classes in `infrastructure.adapters.in.restcontrollers..` must end with `Controller` (e.g., `PubmedController`).
+- Classes in `infrastructure.adapters.in.restcontrollers..` must end with `Controller` (e.g., `KnowledgeBaseController`).
 - Classes in `infrastructure.adapters.out..` must end with `Adapter` (e.g., `KbEventRepositoryAdapter`, `KbObjectRepositoryAdapter`, `NcbiSearchAdapter`, `PubtatorSearchAdapter`, `BuildKnowledgeBaseAdapter`, `NcbiQueueSenderRabbitAdapter`, `PubtatorQueueSenderRabbitAdapter`).
 
 ### 6.2. Mandatory Verification Commands

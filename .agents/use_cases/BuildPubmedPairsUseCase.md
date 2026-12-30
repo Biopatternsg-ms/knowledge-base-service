@@ -17,7 +17,7 @@ Before querying PubMed for scientific literature supporting a BioPatternsG pipel
   - `com.biopatternsg.application.services.PubmedPairsBuilderService`
     - `Set<TermPair> buildFirstLevelPairs(String pipelineId, boolean useOnlyPrincipalName)`
     - `List<Set<TermPair>> buildHigherLevelPairBatches(String pipelineId, boolean useOnlyPrincipalName, int level)`
-- **Delivery Adapter:** `PubmedController#buildPubmedPairs` (`POST /pubmed/build-pairs`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils` prior to async dispatch and constructs `BuildPubmedPairsCommand`).
+- **Delivery Adapter:** `KnowledgeBaseController#buildPubmedPairs` (`POST /knowledge-base/build-pairs`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils` prior to async dispatch and constructs `BuildPubmedPairsCommand`).
 
 ## 3. Execution Flow
 1. Delete any previously persisted pair documents for `command.pipelineId()` via `pairRepository.deleteByPipelineId(pipelineId)`.
@@ -29,7 +29,7 @@ Before querying PubMed for scientific literature supporting a BioPatternsG pipel
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as BuildPubmedPairsUseCase
     participant PBS as PubmedPairsBuilderService
     participant PR as PairRepository
@@ -52,5 +52,5 @@ sequenceDiagram
 
 ## 5. Exceptions, Caching, and Failure Scenarios
 - **Idempotency / Re-run Behavior:** Existing `pairs` documents for `pipelineId` are cleared at the beginning of execution so re-running the step replaces stale pairs cleanly.
-- **Request Validation:** `BuildPairsRequest` is validated with `@Valid` at `PubmedController`.
-- **Asynchronous Error Handling:** Because execution runs inside `CompletableFuture.runAsync(...)`, any unexpected exception from `search-biological-objects`, MongoDB, or `config-and-control` is caught and logged in `PubmedController` without altering the already-returned HTTP `202 Accepted` response.
+- **Request Validation:** `BuildPairsRequest` is validated with `@Valid` at `KnowledgeBaseController`.
+- **Asynchronous Error Handling:** Because execution runs inside `CompletableFuture.runAsync(...)`, any unexpected exception from `search-biological-objects`, MongoDB, or `config-and-control` is caught and logged in `KnowledgeBaseController` without altering the already-returned HTTP `202 Accepted` response.

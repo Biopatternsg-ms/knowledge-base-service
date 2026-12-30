@@ -14,7 +14,7 @@ Callers need to retrieve the stored Knowledge Base configuration (`restrictionLe
 
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetKbConfigUseCase
     participant Repo as KbConfigRepository
 

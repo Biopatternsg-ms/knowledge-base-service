@@ -14,7 +14,7 @@ User-confirmed biological object roles must be persisted in `confirmedRoles` wit
 
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as UpdateBiologicalObjectsUseCase
     participant Obj as KbObjectRepository
     participant CC as ConfigAndControlRepository

@@ -14,7 +14,7 @@ Researchers need to restore `confirmedRoles` back to the default `meshRoles + bi
 
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as ResetBiologicalObjectsRolesUseCase
     participant Cfg as KbConfigRepository
     participant Obj as KbObjectRepository

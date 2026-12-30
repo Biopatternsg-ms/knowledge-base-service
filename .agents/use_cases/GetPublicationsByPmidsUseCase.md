@@ -10,7 +10,7 @@ When exploring Knowledge Base events or inferred biological patterns, users need
   - `com.biopatternsg.domain.ports.out.repositories.PubtatorResultRepository`
     - `List<PubtatorResult> findByPmids(List<String> pmids)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#getPublicationsByPmids` (`POST /pubmed/publications/by-pmids`, validates `GetPublicationsByPmidsRequest` via `@Valid`, returns `200 OK`).
+- **Delivery Adapter:** `KnowledgeBaseController#getPublicationsByPmids` (`POST /knowledge-base/publications/by-pmids`, validates `GetPublicationsByPmidsRequest` via `@Valid`, returns `200 OK`).
 
 ## 3. Execution Flow
 1. Log the count of requested PMIDs.
@@ -23,7 +23,7 @@ When exploring Knowledge Base events or inferred biological patterns, users need
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetPublicationsByPmidsUseCase
     participant PTR as PubtatorResultRepository
 
@@ -42,4 +42,4 @@ sequenceDiagram
 ## 5. Exceptions, Caching, and Failure Scenarios
 - **Input Sanitization & Deduplication:** Blank entries are discarded and duplicate PMIDs are deduplicated prior to querying MongoDB, avoiding redundant lookups.
 - **Partial Matches:** Only PMIDs present in `pubtator_results` are returned; missing PMIDs are silently omitted without failing the request.
-- **Request Validation:** `GetPublicationsByPmidsRequest` is validated with `@Valid` at `PubmedController`.
+- **Request Validation:** `GetPublicationsByPmidsRequest` is validated with `@Valid` at `KnowledgeBaseController`.

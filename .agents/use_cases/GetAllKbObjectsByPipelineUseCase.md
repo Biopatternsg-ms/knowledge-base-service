@@ -10,7 +10,7 @@ Downstream analysis and classification workflows (such as role assignment, ontol
   - `com.biopatternsg.domain.ports.out.repositories.KbObjectRepository`
     - `List<KbObject> findAllByPipelineId(String pipelineId)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#getAllKbObjects` (`GET /pubmed/kb-objects/{pipelineId}/all`, returns `200 OK`).
+- **Delivery Adapter:** `KnowledgeBaseController#getAllKbObjects` (`GET /knowledge-base/kb-objects/{pipelineId}/all`, returns `200 OK`).
 
 ## 3. Execution Flow
 1. Log the request with `LogSanitizer.sanitize(pipelineId)`.
@@ -20,7 +20,7 @@ Downstream analysis and classification workflows (such as role assignment, ontol
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetAllKbObjectsByPipelineUseCase
     participant KOR as KbObjectRepository
 

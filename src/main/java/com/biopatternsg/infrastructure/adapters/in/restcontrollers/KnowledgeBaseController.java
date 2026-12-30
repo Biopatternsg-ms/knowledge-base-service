@@ -83,8 +83,8 @@ import java.util.concurrent.Executor;
 @Slf4j
 @ApplicationScoped
 @RequiredArgsConstructor
-@Path("/pubmed")
-public class PubmedController {
+@Path("/knowledge-base")
+public class KnowledgeBaseController {
 
     private final BuildPubmedPairs buildPubmedPairs;
     private final SearchPubmedByPairs searchPubmedByPairs;

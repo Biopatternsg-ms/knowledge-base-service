@@ -11,18 +11,18 @@ Knowledge Bases for large biological pipelines can contain thousands of extracte
     - `PaginatedResult<KbObject> findByPipelineId(String pipelineId, int page, int size)`
 - **Application Services:** None.
 - **Delivery Adapter:**
-  - `PubmedController#getKbObjects` (`GET /pubmed/kb-objects/{pipelineId}?page=0&size=50`, returns `200 OK`).
-  - `PubmedController#getSynonyms` (`GET /pubmed/synonyms/{pipelineId}?page=0&size=50`, legacy alias delegating to `getKbObjects`).
+  - `KnowledgeBaseController#getKbObjects` (`GET /knowledge-base/kb-objects/{pipelineId}?page=0&size=50`, returns `200 OK`).
+  - `KnowledgeBaseController#getSynonyms` (`GET /knowledge-base/synonyms/{pipelineId}?page=0&size=50`, legacy alias delegating to `getKbObjects`).
 
 ## 3. Execution Flow
-1. Receive `pipelineId`, `page`, and `size` from the inbound adapter (`PubmedController` defaults `page=0` and `size=50`).
+1. Receive `pipelineId`, `page`, and `size` from the inbound adapter (`KnowledgeBaseController` defaults `page=0` and `size=50`).
 2. Delegate directly to `kbObjectRepository.findByPipelineId(pipelineId, page, size)`.
 3. Return the `PaginatedResult<KbObject>` containing the current page items and pagination metadata.
 
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetPaginatedKbObjectsUseCase
     participant KOR as KbObjectRepository
 
@@ -35,4 +35,4 @@ sequenceDiagram
 ## 5. Exceptions, Caching, and Failure Scenarios
 - **Empty Results:** If no `kb_objects` exist for `pipelineId` or the requested page is out of range, an empty `PaginatedResult<KbObject>` is returned with HTTP `200 OK`.
 - **Read-Only Query:** This operation performs no writes and has no side effects.
-- **Backward Compatibility:** Accessible under both `/pubmed/kb-objects/{pipelineId}` and `/pubmed/synonyms/{pipelineId}`.
+- **Backward Compatibility:** Accessible under both `/knowledge-base/kb-objects/{pipelineId}` and `/knowledge-base/synonyms/{pipelineId}`.

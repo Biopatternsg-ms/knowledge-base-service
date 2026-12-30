@@ -10,7 +10,7 @@ When constructing biological networks or executing inference queries, researcher
   - `com.biopatternsg.domain.ports.out.repositories.KbEventRepository`
     - `List<KbEvent> findByPipelineId(String pipelineId)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#getKbEventsByRestriction` (`POST /pubmed/kb-events/{pipelineId}/by-restriction`, accepts `KbEventsByRestrictionRequest(restrictionLevel, alignedObjects)`, returns `200 OK`, or `400 Bad Request` when `pipelineId` is blank).
+- **Delivery Adapter:** `KnowledgeBaseController#getKbEventsByRestriction` (`POST /knowledge-base/kb-events/{pipelineId}/by-restriction`, accepts `KbEventsByRestrictionRequest(restrictionLevel, alignedObjects)`, returns `200 OK`, or `400 Bad Request` when `pipelineId` is blank).
 
 ## 3. Execution Flow
 1. Log the request with sanitized `pipelineId`, sanitized `restrictionLevel`, and the count of `alignedObjects`.
@@ -21,7 +21,7 @@ When constructing biological networks or executing inference queries, researcher
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetKbEventsByRestrictionUseCase
     participant KER as KbEventRepository
 
@@ -37,6 +37,6 @@ sequenceDiagram
 ```
 
 ## 5. Exceptions, Caching, and Failure Scenarios
-- **Blank Parameter Guard:** Both `PubmedController` (`400 Bad Request`) and the use case (`Collections.emptyList()`) guard against null or blank `pipelineId`.
+- **Blank Parameter Guard:** Both `KnowledgeBaseController` (`400 Bad Request`) and the use case (`Collections.emptyList()`) guard against null or blank `pipelineId`.
 - **Optional Request Body Fields:** If `KbEventsByRestrictionRequest` or its fields (`restrictionLevel`, `alignedObjects`) are `null`, the controller passes `null` safely to the use case and repository adapter.
 - **Log Sanitization:** `pipelineId` and `restrictionLevel` are sanitized with `LogSanitizer.sanitize(...)`.

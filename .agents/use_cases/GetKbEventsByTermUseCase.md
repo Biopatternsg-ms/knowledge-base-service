@@ -10,7 +10,7 @@ Users and downstream analysis modules often need to inspect all extracted biolog
   - `com.biopatternsg.domain.ports.out.repositories.KbEventRepository`
     - `List<KbEvent> findByPipelineIdAndTerm(String pipelineId, String term)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#getKbEventsByTerm` (`GET /pubmed/kb-events/{pipelineId}/by-term/{term}`, returns `200 OK`, or `400 Bad Request` when `term` is blank).
+- **Delivery Adapter:** `KnowledgeBaseController#getKbEventsByTerm` (`GET /knowledge-base/kb-events/{pipelineId}/by-term/{term}`, returns `200 OK`, or `400 Bad Request` when `term` is blank).
 
 ## 3. Execution Flow
 1. Log the query with `pipelineId` and `term` sanitized via `LogSanitizer.sanitize(...)`.
@@ -20,7 +20,7 @@ Users and downstream analysis modules often need to inspect all extracted biolog
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetKbEventsByTermUseCase
     participant KER as KbEventRepository
 
@@ -35,6 +35,6 @@ sequenceDiagram
 ```
 
 ## 5. Exceptions, Caching, and Failure Scenarios
-- **Blank Parameter Guard:** Both `PubmedController` (`400 Bad Request`) and the use case (`Collections.emptyList()`) guard against null or blank `term` values.
+- **Blank Parameter Guard:** Both `KnowledgeBaseController` (`400 Bad Request`) and the use case (`Collections.emptyList()`) guard against null or blank `term` values.
 - **No Matches:** Returns an empty list with HTTP `200 OK` if no events reference `term` in `pipelineId`.
 - **Log Sanitization:** `pipelineId` and `term` are sanitized via `LogSanitizer.sanitize(...)`.

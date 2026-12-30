@@ -1,7 +1,7 @@
 # FindRolesUseCase
 
 ## Problem
-MeSH role discovery (`FIND_ROLES`) must run locally in `pubmed-integration` using `kb_configs`, `alignedResults`, `kb_events`, and `ontologies`, populating `meshRoles` and initializing `confirmedRoles` in `kb_objects`.
+MeSH role discovery (`FIND_ROLES`) must run locally in `knowledge-base-service` using `kb_configs`, `alignedResults`, `kb_events`, and `ontologies`, populating `meshRoles` and initializing `confirmedRoles` in `kb_objects`.
 
 ## Contracts
 - **Inbound Port:** `FindRoles` (`void execute(FindRolesCommand command)`)
@@ -17,7 +17,7 @@ MeSH role discovery (`FIND_ROLES`) must run locally in `pubmed-integration` usin
 
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as FindRolesUseCase
     participant Cfg as KbConfigRepository
     participant Ev as KbEventRepository

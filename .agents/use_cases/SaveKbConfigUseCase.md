@@ -1,7 +1,7 @@
 # SaveKbConfigUseCase
 
 ## Problem
-Knowledge Base configuration (`restrictionLevel`) must be persisted in `pubmed-integration` (`kb_configs`) and reported to `config-and-control` as the `CONFIGURE_KNOWLEDGE_BASE` pipeline step.
+Knowledge Base configuration (`restrictionLevel`) must be persisted in `knowledge-base-service` (`kb_configs`) and reported to `config-and-control` as the `CONFIGURE_KNOWLEDGE_BASE` pipeline step.
 
 ## Contracts
 - **Inbound Port:** `SaveKbConfig` (`KbConfigSaveResult execute(SaveKbConfigCommand command)`)
@@ -14,7 +14,7 @@ Knowledge Base configuration (`restrictionLevel`) must be persisted in `pubmed-i
 
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as SaveKbConfigUseCase
     participant Repo as KbConfigRepository
     participant CC as ConfigAndControlRepository

@@ -1,6 +1,6 @@
 # Alineación de Expert Objects (Objetos del Experto)
 
-Este documento detalla el funcionamiento del servicio de alineación de **Expert Objects** (objetos biológicos sin información de factor de transcripción) en base a los sinónimos persistidos por pipeline en el microservicio `pubmed-integration`.
+Este documento detalla el funcionamiento del servicio de alineación de **Expert Objects** (objetos biológicos sin información de factor de transcripción) en base a los sinónimos persistidos por pipeline en el microservicio `knowledge-base-service`.
 
 La lógica implementada replica fielmente el comportamiento de la función `print_aligned_objs` del script legacy `kb_generator.py` para generar reportes estructurados de alineación.
 

@@ -12,7 +12,6 @@ Knowledge Bases for large biological pipelines can contain thousands of extracte
 - **Application Services:** None.
 - **Delivery Adapter:**
   - `KnowledgeBaseController#getKbObjects` (`GET /knowledge-base/kb-objects/{pipelineId}?page=0&size=50`, returns `200 OK`).
-  - `KnowledgeBaseController#getSynonyms` (`GET /knowledge-base/synonyms/{pipelineId}?page=0&size=50`, legacy alias delegating to `getKbObjects`).
 
 ## 3. Execution Flow
 1. Receive `pipelineId`, `page`, and `size` from the inbound adapter (`KnowledgeBaseController` defaults `page=0` and `size=50`).
@@ -35,4 +34,3 @@ sequenceDiagram
 ## 5. Exceptions, Caching, and Failure Scenarios
 - **Empty Results:** If no `kb_objects` exist for `pipelineId` or the requested page is out of range, an empty `PaginatedResult<KbObject>` is returned with HTTP `200 OK`.
 - **Read-Only Query:** This operation performs no writes and has no side effects.
-- **Backward Compatibility:** Accessible under both `/knowledge-base/kb-objects/{pipelineId}` and `/knowledge-base/synonyms/{pipelineId}`.

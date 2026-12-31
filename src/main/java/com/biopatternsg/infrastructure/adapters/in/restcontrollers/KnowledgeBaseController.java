@@ -250,16 +250,6 @@ public class KnowledgeBaseController {
     }
 
     @GET
-    @Path("/synonyms/{pipelineId}")
-    public Response getSynonyms(
-            @PathParam("pipelineId") String pipelineId,
-            @QueryParam("page") @DefaultValue("0") int page,
-            @QueryParam("size") @DefaultValue("50") int size
-    ) {
-        return getKbObjects(pipelineId, page, size);
-    }
-
-    @GET
     @Path("/synonyms/{pipelineId}/by-name/{name}")
     public Response getSynonymsByName(
             @PathParam("pipelineId") String pipelineId,

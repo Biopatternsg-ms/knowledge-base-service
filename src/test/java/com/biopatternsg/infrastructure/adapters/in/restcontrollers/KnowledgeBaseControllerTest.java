@@ -57,7 +57,6 @@ class KnowledgeBaseControllerTest {
                 "/kb-objects/{pipelineId}/by-name/{name}",
                 "/kb-objects/{pipelineId}/all",
                 "/kb-objects/{pipelineId}/roles",
-                "/synonyms/{pipelineId}",
                 "/synonyms/{pipelineId}/by-name/{name}",
                 "/kb-events/{pipelineId}/by-term/{term}",
                 "/kb-events/{pipelineId}",
@@ -70,16 +69,17 @@ class KnowledgeBaseControllerTest {
                 "/biological-objects/{pipelineId}",
                 "/biological-objects/{pipelineId}/reset"
         );
+        assertThat(methodPaths).doesNotContain("/synonyms/{pipelineId}");
     }
 
     @Test
-    @DisplayName("Controller must expose all 23 annotated endpoint handler methods")
-    void controllerShouldExposeAll23AnnotatedEndpoints() {
+    @DisplayName("Controller must expose all 22 annotated endpoint handler methods")
+    void controllerShouldExposeAll22AnnotatedEndpoints() {
         long annotatedMethodCount = Arrays.stream(KnowledgeBaseController.class.getDeclaredMethods())
                 .map(Method::getAnnotations)
                 .filter(annotations -> Arrays.stream(annotations).anyMatch(Path.class::isInstance))
                 .count();
 
-        assertThat(annotatedMethodCount).isEqualTo(23);
+        assertThat(annotatedMethodCount).isEqualTo(22);
     }
 }

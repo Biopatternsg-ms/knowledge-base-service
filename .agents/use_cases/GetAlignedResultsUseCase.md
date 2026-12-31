@@ -10,17 +10,17 @@ After `GenerateAlignedObjectsUseCase` completes expert object alignment for a pi
   - `com.biopatternsg.domain.ports.out.repositories.AlignedResultRepository`
     - `Optional<AlignedResultSummary> findByPipelineId(String pipelineId)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#getAlignedResults` (`GET /pubmed/aligned-results/{pipelineId}`, returns `200 OK` when present or `404 Not Found` when absent).
+- **Delivery Adapter:** `KnowledgeBaseController#getAlignedResults` (`GET /knowledge-base/aligned-results/{pipelineId}`, returns `200 OK` when present or `404 Not Found` when absent).
 
 ## 3. Execution Flow
 1. Log the request with `LogSanitizer.sanitize(pipelineId)`.
 2. Query `alignedResultRepository.findByPipelineId(pipelineId)`.
-3. Return the `Optional<AlignedResultSummary>` to `PubmedController`.
+3. Return the `Optional<AlignedResultSummary>` to `KnowledgeBaseController`.
 
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetAlignedResultsUseCase
     participant ARR as AlignedResultRepository
 
@@ -31,6 +31,6 @@ sequenceDiagram
 ```
 
 ## 5. Exceptions, Caching, and Failure Scenarios
-- **Not Found Handling:** When `Optional.empty()` is returned, `PubmedController` responds with HTTP `404 Not Found`.
+- **Not Found Handling:** When `Optional.empty()` is returned, `KnowledgeBaseController` responds with HTTP `404 Not Found`.
 - **Read-Only Query:** Performs no state mutations in MongoDB.
 - **Log Sanitization:** `pipelineId` is sanitized with `LogSanitizer.sanitize(...)`.

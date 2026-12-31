@@ -16,7 +16,7 @@ After the Knowledge Base is generated for a pipeline, expert-defined biological 
 - **Application Services:**
   - `com.biopatternsg.application.services.ExpertObjectAlignmentService`
     - `AlignedResult align(String pipelineId, List<ExpertObjectConfig> expertObjects, Map<String, List<String>> synonymsMap)`
-- **Delivery Adapter:** `PubmedController#generateAlignedObjects` (`POST /pubmed/generate-aligned-objects`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
+- **Delivery Adapter:** `KnowledgeBaseController#generateAlignedObjects` (`POST /knowledge-base/generate-aligned-objects`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
 
 ## 3. Execution Flow
 1. Default a `null` `expertObjects` list to an empty list.
@@ -29,7 +29,7 @@ After the Knowledge Base is generated for a pipeline, expert-defined biological 
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GenerateAlignedObjectsUseCase
     participant KOR as KbObjectRepository
     participant EAS as ExpertObjectAlignmentService

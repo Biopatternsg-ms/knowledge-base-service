@@ -27,7 +27,7 @@ To construct the biological Knowledge Base (KB) for a pipeline, annotated PubTat
 - **Application Services:**
   - `com.biopatternsg.application.services.BiologicalObjectsService`
     - `int publishPubtatorObjects(List<PubtatorResult.KbObjectItem> objects)`
-- **Delivery Adapter:** `PubmedController#generateKb` (`POST /pubmed/generate-kb`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
+- **Delivery Adapter:** `KnowledgeBaseController#generateKb` (`POST /knowledge-base/generate-kb`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
 
 ## 3. Execution Flow
 1. Retrieve all PMIDs for `pipelineId` via `pubtatorPmidReaderRepository.findPubmedIdsByPipelineId(pipelineId)`, filtering for numeric strings (`\\d+`) and deduplicating.
@@ -47,7 +47,7 @@ To construct the biological Knowledge Base (KB) for a pipeline, annotated PubTat
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GenerateKbForPipelineUseCase
     participant PR as PubtatorPmidReaderRepository
     participant PTR as PubtatorResultRepository

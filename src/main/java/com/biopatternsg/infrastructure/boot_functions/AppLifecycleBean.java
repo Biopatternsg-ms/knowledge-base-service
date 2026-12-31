@@ -49,14 +49,14 @@ public class AppLifecycleBean {
     }
 
     void onStart(@Observes StartupEvent ev) {
-        log.info("Application starting: scheduling autonomous pipeline resumption for PUBMED_INTEGRATION in {} seconds",
+        log.info("Application starting: scheduling autonomous pipeline resumption for KNOWLEDGE_BASE_SERVICE in {} seconds",
                 DEFAULT_DELAY_SECONDS);
         CompletableFuture.runAsync(() -> {
-            try (Response response = configAndControlHttpClient.resumePipelines(new ResumePipelineRequest("PUBMED_INTEGRATION"))) {
+            try (Response response = configAndControlHttpClient.resumePipelines(new ResumePipelineRequest("KNOWLEDGE_BASE_SERVICE"))) {
                 int status = response != null ? response.getStatus() : -1;
-                log.info("Pipeline resumption request for PUBMED_INTEGRATION dispatched with status [{}]", status);
+                log.info("Pipeline resumption request for KNOWLEDGE_BASE_SERVICE dispatched with status [{}]", status);
             } catch (Exception e) {
-                log.error("Failed to resume pipelines on application startup for PUBMED_INTEGRATION", e);
+                log.error("Failed to resume pipelines on application startup for KNOWLEDGE_BASE_SERVICE", e);
             }
         }, executor);
     }

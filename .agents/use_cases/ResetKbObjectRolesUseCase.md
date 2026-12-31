@@ -10,7 +10,7 @@ When biological role classification rules or ontology categorizations are re-eva
   - `com.biopatternsg.domain.ports.out.repositories.KbObjectRepository`
     - `void resetRoles(String pipelineId)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#resetKbObjectRoles` (`DELETE /pubmed/kb-objects/{pipelineId}/roles`, returns `200 OK`).
+- **Delivery Adapter:** `KnowledgeBaseController#resetKbObjectRoles` (`DELETE /knowledge-base/kb-objects/{pipelineId}/roles`, returns `200 OK`).
 
 ## 3. Execution Flow
 1. Log the reset request with `LogSanitizer.sanitize(pipelineId)`.
@@ -20,7 +20,7 @@ When biological role classification rules or ontology categorizations are re-eva
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as ResetKbObjectRolesUseCase
     participant KOR as KbObjectRepository
 

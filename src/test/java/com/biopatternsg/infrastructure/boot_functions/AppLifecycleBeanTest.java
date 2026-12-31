@@ -50,7 +50,7 @@ class AppLifecycleBeanTest {
     }
 
     @Test
-    @DisplayName("onStart should invoke resumePipelines with PUBMED_INTEGRATION and close Response")
+    @DisplayName("onStart should invoke resumePipelines with KNOWLEDGE_BASE_SERVICE and close Response")
     void testOnStartSuccess() {
         Response mockResponse = mock(Response.class);
         when(mockResponse.getStatus()).thenReturn(200);
@@ -63,7 +63,7 @@ class AppLifecycleBeanTest {
         ArgumentCaptor<ResumePipelineRequest> captor = ArgumentCaptor.forClass(ResumePipelineRequest.class);
         verify(configAndControlHttpClient, times(1)).resumePipelines(captor.capture());
         verify(mockResponse, times(1)).close();
-        assertEquals("PUBMED_INTEGRATION", captor.getValue().microService());
+        assertEquals("KNOWLEDGE_BASE_SERVICE", captor.getValue().microService());
     }
 
     @Test

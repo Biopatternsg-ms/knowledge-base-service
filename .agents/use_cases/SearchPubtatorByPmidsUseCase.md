@@ -16,7 +16,7 @@ After PubMed IDs have been collected for a pipeline, each publication must be en
 - **Application Services:** None.
 - **Configuration Properties:**
   - `pubtator.batch-size` (default `50`): Maximum number of PMIDs per RabbitMQ batch message.
-- **Delivery Adapter:** `PubmedController#searchPubtatorByPmids` (`POST /pubmed/search-pubtator-by-pmids`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
+- **Delivery Adapter:** `KnowledgeBaseController#searchPubtatorByPmids` (`POST /knowledge-base/search-pubtator-by-pmids`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
 
 ## 3. Execution Flow
 1. Fetch all PMIDs associated with `pipelineId` from `pubmed_results` via `pubtatorPmidReaderRepository.findPubmedIdsByPipelineId(pipelineId)`.
@@ -30,7 +30,7 @@ After PubMed IDs have been collected for a pipeline, each publication must be en
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as SearchPubtatorByPmidsUseCase
     participant R as PubtatorPmidReaderRepository
     participant SP as PubtatorSearchProgressRepository

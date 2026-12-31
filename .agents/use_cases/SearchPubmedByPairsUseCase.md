@@ -14,7 +14,7 @@ Once term pairs are generated for a pipeline, each pair must be queried against 
   - `com.biopatternsg.domain.ports.out.producers.NcbiQueueSender`
     - `void send(NcbiSearchRequest request)`
 - **Application Services:** None.
-- **Delivery Adapter:** `PubmedController#searchPairs` (`POST /pubmed/search-pubmed-ids-by-pairs`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
+- **Delivery Adapter:** `KnowledgeBaseController#searchPairs` (`POST /knowledge-base/search-pubmed-ids-by-pairs`, executed asynchronously via `CompletableFuture.runAsync(...)` with `202 Accepted`; captures `userId` from `SessionUtils`).
 
 ## 3. Execution Flow
 1. Load all `PairsCollection` documents for `pipelineId` via `pairRepository.findByPipelineId(pipelineId)`.
@@ -26,7 +26,7 @@ Once term pairs are generated for a pipeline, each pair must be queried against 
 ## 4. Sequence Diagram
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as SearchPubmedByPairsUseCase
     participant PR as PairRepository
     participant SP as SearchProgressRepository
@@ -48,4 +48,4 @@ sequenceDiagram
 - **Per-Message Fault Isolation:** Exceptions thrown while enqueuing an individual term are caught and logged inside the dispatch loop so remaining terms continue to be enqueued.
 - **Backpressure:** `NcbiQueueSenderRabbitAdapter` uses `@OnOverflow(OnOverflow.Strategy.UNBOUNDED_BUFFER)` on the `ncbi-out` emitter to avoid dropping messages during large fan-outs.
 - **Empty Pairs Edge Case:** If no pairs exist for `pipelineId`, `initializeProgress` is called with `0` and no RabbitMQ messages are emitted.
-- **Request Validation:** `SearchPairsByPipelineRequest` is validated with `@Valid` at `PubmedController`.
+- **Request Validation:** `SearchPairsByPipelineRequest` is validated with `@Valid` at `KnowledgeBaseController`.

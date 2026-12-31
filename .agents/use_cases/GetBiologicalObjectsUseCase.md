@@ -14,7 +14,7 @@ Researchers and UI clients need to inspect a pipeline's biological objects along
 
 ```mermaid
 sequenceDiagram
-    participant C as PubmedController
+    participant C as KnowledgeBaseController
     participant UC as GetBiologicalObjectsUseCase
     participant Cfg as KbConfigRepository
     participant Obj as KbObjectRepository
